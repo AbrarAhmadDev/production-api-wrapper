@@ -1,0 +1,52 @@
+<div class="bg-white rounded-xl shadow-sm p-6">
+
+    <div class="flex items-center justify-between mb-4">
+
+        <div>
+            <p class="text-sm text-gray-500">
+                Location
+            </p>
+
+            <p class="font-semibold">
+                {{ weather.latitude }},
+                {{ weather.longitude }}
+            </p>
+        </div>
+
+        <div class="text-right">
+            <p class="text-sm text-gray-500">
+                Current temperature
+            </p>
+
+            <p class="text-3xl font-bold">
+                {{ weather.current.temperature }}°C
+            </p>
+        </div>
+
+    </div>
+
+    <div class="border-t pt-4">
+
+        <p class="text-sm text-gray-500 mb-2">
+            Hourly precipitation probability
+        </p>
+
+        <div class="space-y-1">
+
+            {% for forecast in weather.hourly.forecasts[:12] %}
+
+                <div class="flex justify-between text-sm">
+                    <span>{{ forecast.time }}</span>
+
+                    <span>
+                        {{ forecast.precipitation_probability }}%
+                    </span>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>

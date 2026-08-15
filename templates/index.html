@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}
+Weather Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="max-w-2xl mx-auto">
+
+    <div class="bg-white rounded-xl shadow-sm p-6">
+
+        <h2 class="text-xl font-semibold mb-2">
+            Weather Dashboard
+        </h2>
+
+        <p class="text-gray-600 mb-6">
+            Enter coordinates to retrieve the latest weather data.
+        </p>
+
+        <form
+            hx-get="/api/ui/weather"
+            hx-target="#weather-result"
+            hx-swap="innerHTML"
+            class="space-y-4"
+        >
+
+            <div>
+                <label
+                    for="latitude"
+                    class="block text-sm font-medium mb-1"
+                >
+                    Latitude
+                </label>
+
+                <input
+                    id="latitude"
+                    name="latitude"
+                    type="number"
+                    step="any"
+                    required
+                    class="w-full border rounded-lg px-3 py-2"
+                    placeholder="1.3521"
+                >
+            </div>
+
+            <div>
+                <label
+                    for="longitude"
+                    class="block text-sm font-medium mb-1"
+                >
+                    Longitude
+                </label>
+
+                <input
+                    id="longitude"
+                    name="longitude"
+                    type="number"
+                    step="any"
+                    required
+                    class="w-full border rounded-lg px-3 py-2"
+                    placeholder="103.8198"
+                >
+            </div>
+
+            <button
+                type="submit"
+                class="w-full bg-black text-white rounded-lg px-4 py-2"
+            >
+                Get Weather
+            </button>
+
+        </form>
+
+    </div>
+
+    <div id="weather-result" class="mt-6">
+    </div>
+
+</div>
+
+{% endblock %}
